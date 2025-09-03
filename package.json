@@ -1,0 +1,86 @@
+{
+  "name": "enrolement-front",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vue-cli-service serve --no-progress",
+    "serve": "vue-cli-service serve --no-progress",
+    "build": "vue-cli-service build",
+    "preview": "vue-cli-service serve --mode production",
+    "lint": "vue-cli-service lint",
+    "lint:fix": "vue-cli-service lint --fix",
+    "format": "prettier --write \"src/**/*.{js,vue,json}\" --config .prettierrc.json",
+    "format:all": "node format-all.js",
+    "type-check": "echo \"Type checking not configured - add TypeScript support if needed\"",
+    "openapi:types": "openapi-typescript http://localhost:8000/api-docs --output src/api/generated/types.ts",
+    "openapi:client": "orval --config orval.config.cjs",
+    "openapi:gen": "npm run openapi:types && npm run openapi:client",
+    "prepare": "husky install"
+  },
+  "dependencies": {
+    "@headlessui/vue": "^1.7.23",
+    "@heroicons/vue": "^2.2.0",
+    "@sentry/vue": "^8.20.0",
+    "axios": "^1.11.0",
+    "chart.js": "^4.5.0",
+    "core-js": "^3.8.3",
+    "lottie-web": "^5.13.0",
+    "pinia": "^3.0.3",
+    "vee-validate": "^4.13.2",
+    "vue": "^3.2.13",
+    "vue-router": "^4.5.1",
+    "vue-toastification": "^2.0.0-rc.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.16",
+    "@babel/eslint-parser": "^7.12.16",
+    "@babel/helper-define-polyfill-provider": "^0.6.5",
+    "@tailwindcss/postcss": "^4.1.12",
+    "@vue/cli-plugin-babel": "^5.0.8",
+    "@vue/cli-plugin-eslint": "^5.0.8",
+    "@vue/cli-service": "^5.0.8",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^7.32.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-prettier": "^3.4.1",
+    "eslint-plugin-vue": "^8.0.3",
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10",
+    "openapi-typescript": "^6.7.1",
+    "orval": "^6.27.1",
+    "postcss": "^8.5.6",
+    "prettier": "^3.3.3",
+    "tailwindcss": "^4.1.12"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    },
+    "extends": [
+      "plugin:vue/vue3-essential",
+      "eslint:recommended",
+      "plugin:prettier/recommended"
+    ],
+    "parserOptions": {
+      "parser": "@babel/eslint-parser"
+    },
+    "rules": {}
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,vue}": [
+      "eslint --fix",
+      "prettier --write --config .prettierrc.json"
+    ],
+    "*.{json,md,css,scss}": [
+      "prettier --write --config .prettierrc.json"
+    ]
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}
